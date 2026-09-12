@@ -16,8 +16,11 @@ use UTM\Utilities\Option;
  */
 
 if (! function_exists('OptionIsTrue')) {
-    function OptionIsTrue($var)
+    function OptionIsTrue($var,$return=false)
     {
+        if($return === true){
+            return Option::getValue($var,true);
+        }
         return Option::isTrue($var);
     }
 }
