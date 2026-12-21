@@ -27,6 +27,11 @@ use ReflectionClass;
  */
 class MysqliDb
 {
+
+    public static $showQuery = false;
+
+    public static $runOnce = true;
+
     /**
      * Static instance of self
      *
@@ -2048,6 +2053,9 @@ class MysqliDb
      */
     protected function _prepareQuery()
     {
+        if (self::$showQuery === true) {
+            utmdump($this->_query);
+        }
         $stmt = $this->mysqli()->prepare($this->_query);
 
         if ($stmt !== false) {

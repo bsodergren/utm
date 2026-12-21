@@ -13,6 +13,7 @@ use UTM\Utilities\Colors;
 class Debug
 {
     public static $AppRootDir;
+    public static $DefaultLogDir;
 
     public static $AppTraceDir;
 
@@ -37,6 +38,7 @@ class Debug
         'function' => ['blue'],
         'line'     => ['green'],
     ];
+    public static $exit = false;
 
     /**
      * Summary of traceFile
@@ -65,6 +67,9 @@ class Debug
         } else {
             $root = $_SERVER['SCRIPT_FILENAME'];
         }
+         if (self::$DefaultLogDir !== null) {
+            $root = self::$DefaultLogDir;
+        }
         if (self::$AppRootDir !== null) {
             $root = self::$AppRootDir;
         }
@@ -81,7 +86,6 @@ class Debug
         }
 
         $file = self::traceFile($name);
-
         $fp = fopen($file, 'a+');
         fwrite($fp, $string . \PHP_EOL);
         fclose($fp);
@@ -106,6 +110,7 @@ class Debug
     public static function __callStatic($name, $arguments)
     {
         $info = self::getMethod();
+
         if ($info !== null) {
             $array = ['info' => $info, 'Args' => self::cleanObjectArg($arguments)];
             if ($name == 'debug') {
@@ -211,6 +216,10 @@ class Debug
         return $print_args;
     }
 
+public function exit()
+{
+    return self::$exit = true;
+}
     public static function printDump($value)
     {
         $lines = [];
@@ -224,6 +233,7 @@ class Debug
         }
 
         $print = implode("\n", $lines);
+
         utmdump($print);
     }
 

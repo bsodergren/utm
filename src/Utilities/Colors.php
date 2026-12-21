@@ -71,6 +71,11 @@ class Colors
         return 'color:' . $this->getFgColor($this->fg_color) . ';';
     }
 
+       public function getSpanColor()
+    {
+        return 'color:' . $this->fg_color . ';';
+    }
+
     public function getColoredDiv($html, $background_color)
     {
         $class_tag = '';
@@ -83,7 +88,7 @@ class Colors
     public function getColoredSpan($string, $foreground_color = 'white', $background_color = '')
     {
         $this->fg_color = $foreground_color;
-        $colored_string = '<span style="' . $this->getClassColor() . '">' . $string . '</span>';
+        $colored_string = '<span style="' . $this->getSpanColor() . '">' . $string . '</span>';
 
         return $colored_string;
     } //end getColoredHTML()
