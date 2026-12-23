@@ -76,4 +76,23 @@ class UTMArray
 
         return $ret; // [$key[0]];
     }
+/**
+ * get
+ *
+ * @param array $array
+ * @param string $key
+ * @param mixed $default
+ * @return mixed
+ */
+
+    public static function get(array $array,string $key, mixed $default=null): mixed
+    {
+        if(!is_array($array)){
+            return null;
+        }
+         if (\array_key_exists($key, $array)) {
+            return $array[$key];
+        }
+        return $default;
+    }
 }
